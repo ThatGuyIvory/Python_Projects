@@ -1,13 +1,23 @@
-import colorgram
+from color_palette import color_palette
+import turtle as t
+import random
 
-c = colorgram.extract('image.jpg', 10)
-colors = []
+t.colormode(255)
+bob = t.Turtle()
+screen = t.Screen()
+bob.penup()
+bob.teleport(-200, -200)
 
-for count in c:
-    r = count.rgb.r
-    g = count.rgb.g
-    b = count.rgb.b
-    new_tuple=(r, g, b)
-    colors.append(new_tuple)
+y = -200
 
-print(colors[0])
+for _ in range(10):
+    x = -200
+    for _ in range(10):
+        color = random.choice(color_palette)
+        bob.teleport(x, y)
+        bob.dot(20, color)
+        x += 50
+    bob.teleport(x, y)
+    y += 50
+bob.hideturtle()
+screen.exitonclick()
