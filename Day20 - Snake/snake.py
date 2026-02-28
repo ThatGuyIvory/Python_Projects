@@ -1,6 +1,10 @@
 from turtle import Turtle
 
 START_POSITION = [(0, 0), (-20, 0), (-40, 0)]
+UP = 90
+DOWN = 270
+RIGHT = 0
+LEFT = 180
 
 class Snake:
 
@@ -11,11 +15,17 @@ class Snake:
 
     def create_snake(self):       
         for positions in START_POSITION:
-            new_segment = Turtle("square")
-            new_segment.color("white")
-            new_segment.penup()
-            new_segment.goto(positions)
-            self.segments.append(new_segment)
+           self.add_segment(positions)
+    
+    def add_segment(self, positions):
+        new_segment = Turtle("square")
+        new_segment.color("white")
+        new_segment.penup()
+        new_segment.goto(positions)
+        self.segments.append(new_segment)
+
+    def extend(self):
+        self.add_segment(self.segments[-1].position())
 
     def move(self):
         for seg_num in range(len(self.segments) - 1, 0, -1):
@@ -25,13 +35,17 @@ class Snake:
         self.head.forward(20)
 
     def right(self):
-        self.head.setheading(0)
-    
+        if self.head.heading() != LEFT:
+            self.head.setheading(RIGHT)
+
     def left(self):
-        self.head.setheading(180)
+        if self.head.heading() != RIGHT:
+            self.head.setheading(LEFT)
 
     def up(self):
-        self.head.setheading(90)
+        if self.head.heading() != DOWN:
+            self.head.setheading(UP)
 
     def down(self):
-        self.head.setheading(270)
+        if self.head.heading() != UP:
+            self.head.setheading(DOWN)
